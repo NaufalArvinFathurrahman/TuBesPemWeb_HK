@@ -1,0 +1,296 @@
+/* --- CSS Reset Dasar --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #f0f0f0; /* Background luar agar HP terlihat */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- CSS Layout Utama (Dari Visily & Disesuaikan) --- */
+.page {
+    position: relative; 
+    width: 390px;
+    height: 844px; /* Standar iPhone modern */
+    background: #FFFFFFFF; /* white */
+    border-radius: 30px; /* Sudut melengkung HP */
+    overflow: hidden; /* Agar konten tidak keluar dari border HP */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* Bayangan HP */
+}
+
+/* --- HEADER --- */
+.header {
+    padding: 20px 20px 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #EAB308; /* Kuning emas */
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.header-icon {
+    background: #EAB308;
+    color: white;
+    padding: 5px;
+    border-radius: 6px;
+}
+
+/* --- USER INFO --- */
+.user-info {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.user-name {
+    font-weight: 700;
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.user-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #666;
+}
+
+/* --- SEARCH BAR --- */
+.search-container {
+    padding: 20px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 12px 15px;
+    color: #888;
+}
+
+.search-box i {
+    margin-right: 10px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+}
+
+/* --- LIST CARDS --- */
+.list-container {
+    padding: 0 20px 80px 20px; /* Bottom padding lebih besar agar card terakhir tidak tertutup FAB */
+    height: 580px;
+    overflow-y: auto; /* Agar bisa di-scroll */
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    position: relative;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.room-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: #333;
+}
+
+.room-info i {
+    color: #556B2F; /* Warna ikon rumah */
+    font-size: 18px;
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+}
+
+.status-success {
+    background-color: #22C55E; /* Hijau */
+}
+
+.status-warning {
+    background-color: #F59E0B; /* Orange */
+}
+
+.card-detail {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    margin-left: 28px; 
+}
+
+.text-red {
+    color: #EF4444;
+}
+
+.text-gray {
+    color: #4B5563;
+}
+
+/* --- FLOATING ACTION BUTTON (FAB) --- */
+.fab {
+    position: absolute;
+    bottom: 30px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: #EAB308;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+    font-size: 24px;
+    box-shadow: 0 4px 10px rgba(234, 179, 8, 0.4);
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s;
+}
+
+.fab:hover {
+    transform: scale(1.05); /* Efek membesar sedikit saat di-hover */
+}
+
+/* Scrollbar Custom (Opsional) */
+.list-container::-webkit-scrollbar {
+    width: 4px;
+}
+.list-container::-webkit-scrollbar-thumb {
+    background-color: #ddd;
+    border-radius: 4px;
+}
+
+/* --- TAMBAHAN UNTUK HALAMAN CHECKLIST --- */
+
+/* Info Card di atas */
+.info-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    color: #444;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-row i {
+    width: 15px; /* Agar ikon sejajar vertikal */
+    color: #666;
+}
+
+/* Container List Checklist */
+.checklist-container {
+    padding: 0 20px 40px 20px;
+    height: 500px;
+    overflow-y: auto;
+}
+
+/* Item Baris Checklist */
+.check-item {
+    background: white;
+    border: 1px solid #eee;
+    padding: 15px;
+    border-radius: 8px; /* Lebih kotak sedikit dibanding card home */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.check-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+    color: #333;
+}
+
+/* Kustomisasi Checkbox agar Kuning */
+.custom-checkbox {
+    width: 20px;
+    height: 20px;
+    accent-color: #EAB308; /* Warna Kuning saat dicentang */
+    cursor: pointer;
+}
+
+/* Badge Status Kecil (OK / Laporkan) */
+.badge-pill {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.badge-ok {
+    background-color: #DCFCE7; /* Hijau muda background */
+    color: #166534; /* Hijau tua teks */
+}
+
+.badge-report {
+    background-color: #FEE2E2; /* Merah muda background */
+    color: #991B1B; /* Merah tua teks */
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Tombol Besar di Bawah */
+.btn-submit {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #EAB308;
+    color: white;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(234, 179, 8, 0.2);
+}
+
+.btn-submit:hover {
+    background-color: #CA8A04;
+}
